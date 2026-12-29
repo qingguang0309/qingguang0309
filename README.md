@@ -2,15 +2,11 @@
 
 <img src="./banner.svg" width="100%" alt="Cao Yang — PhD Candidate, Peking University" />
 
-<a href="https://qingguang0309.github.io">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=2600&pause=900&color=1D4ED8&center=true&vCenter=true&width=560&lines=LLM+Research+Agents+%C2%B7+Deep+Research;Core+member+of+the+%231+team+on+GAIA+(94.35%25);AI+for+Science+%C2%B7+Bayesian+Optimization" alt="Typing SVG" />
-</a>
+<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=2600&pause=900&color=1D4ED8&center=true&vCenter=true&width=560&lines=AI+for+Science+%C2%B7+Autonomous+Microscopy;LLM+Agents+for+Real+Lab+Instruments;Deep+Research+%C2%B7+Bayesian+Optimization" alt="AI for Science · Autonomous Microscopy · LLM Agents" />
 
 <p>
-  <a href="https://qingguang0309.github.io"><img src="https://img.shields.io/badge/Homepage-qingguang0309.github.io-1d4ed8?style=flat-square&logo=googlechrome&logoColor=white" alt="Homepage" /></a>
   <a href="mailto:yangcao25@stu.pku.edu.cn"><img src="https://img.shields.io/badge/Email-yangcao25%40stu.pku.edu.cn-94070a?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/yang-cao-381061386/"><img src="https://img.shields.io/badge/LinkedIn-Cao%20Yang-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://huggingface.co/spaces/gaia-benchmark/leaderboard"><img src="https://img.shields.io/badge/GAIA-%231%20%C2%B7%2094.35%25-f2c464?style=flat-square&logo=huggingface&logoColor=black" alt="GAIA #1" /></a>
   <img src="https://komarev.com/ghpvc/?username=qingguang0309&style=flat-square&color=0f172a&label=Profile+views" alt="Profile views" />
 </p>
 
@@ -18,34 +14,41 @@
 
 ## About me
 
-- 🎓 **PhD candidate at Peking University** (2025–), working on **AI for Science**.
-- 🤖 **Core member of the KeenData team** — I adapt and optimize the open-source **MiroFlow** framework; the resulting **Keen AgenticOS** ranks **#1 on the [GAIA leaderboard](https://huggingface.co/spaces/gaia-benchmark/leaderboard)**.
+- 🎓 **PhD candidate at Peking University**, working on **AI for Science**.
+- 🔬 Main PhD project: **LLM agents that operate a real scanning electron microscope (SEM)**.
 - 🌱 Interested in agents that are reliable, auditable and honest about what they know.
 
-## 🏆 #1 on GAIA
+## 🔬 Featured: an LLM agent that runs a scanning electron microscope
 
-[GAIA](https://huggingface.co/spaces/gaia-benchmark/leaderboard) tests general AI assistants on 301 hidden questions that need multi-step web research, file reading and reasoning.
+You describe the sample in plain language. The agent then works a Hitachi field-emission SEM: it finds the sample, zooms in, sets brightness and contrast, focuses and takes the image. I build the instrument layer, focusing and search methods, agent skills and simulator on top of an existing agent framework and microscope driver library.
 
-| Submission | Overall | Level 1 | Level 2 | Level 3 | Date |
-| :-- | :-: | :-: | :-: | :-: | :-: |
-| **Keen AgenticOS V1.1** (KeenData) | **94.35%** 🥇 | 97.85% | 93.71% | 89.80% | Nov 3, 2026 |
+1. **Finds the sample by itself** — the agent returns to the stage center, tiles low-magnification views into one map with stage coordinates, lists candidates with reasons, then moves to its choice.
+2. **Focuses in a closed loop, twice as fast** — timing every command showed that fixed communication waits and slow probe images took most of the time; cutting both halved autofocus time in our ×1000 test, with the same final focus.
+3. **Leaves judgment to the model, routine to code** — fixed sequences such as focus-and-capture run as one device operation, so the model only chooses targets, checks images and handles exceptions.
+4. **Keeps safety in code, not in prompts** — stage moves are off by default and geofenced; high voltage, venting, tilt and sample exchange stay with a human.
+5. **Goes offline → simulator → real instrument** — the simulator reproduces quirks seen on the real SEM, and every operation is logged with its commands, timing and images.
 
-## 🔬 Featured: adapting and optimizing MiroFlow for Keen AgenticOS
+| Tested on the real SEM | Before | Now |
+| :-- | :-: | :-: |
+| Autofocus at ×1000, same start and end focus | 116.8 s | **55.5 s** |
+| Reading the microscope state | 3.6 s | **0.17 s** |
+| Finding a fiber about 21 mm away, then imaging it at ×1000 | not found | **14 min 13 s**, no human help in the search |
 
-I adapted the open-source [MiroFlow](https://github.com/MiroMindAI/MiroFlow) research-agent framework for the KeenData team and optimized it as an **adjudicating-hub agent**: sub-agents gather evidence, and the main agent keeps every defensible candidate and decides once, at the end.
+<sub>Work in progress: the search result is one successful run and still needs repeat tests. An operator still handles alignment and astigmatism correction, which that run needed for a sharp ×1000 image.</sub>
 
-1. **Neutral orchestration** — sub-tasks ask for data, never for a pre-chosen reading of the question.
-2. **Evidence-first workers** — workers return verbatim quotes, sources and archived values, not conclusions.
-3. **Terminal adjudication** — candidates are compared once, from the question-writer's point of view.
-4. **Traceable verdict** — the final answer is transcribed from the evidence, never re-solved.
+## 🤖 LLM research agents
 
-Also: a launch gate and run guard for reliable long runs, multi-model routing (Claude · GPT · Kimi · Gemini), a deterministic output layer, and benchmark-integrity filters. → [**MiroFlow_GAIA_Keendata**](https://github.com/qingguang0309/MiroFlow_GAIA_Keendata)
+I adapted the open-source [MiroFlow](https://github.com/MiroMindAI/MiroFlow) framework into an **adjudicating-hub agent** for hard, multi-step research questions: sub-agents gather evidence, and the main agent keeps every defensible candidate and decides once, at the end.
+
+- **Neutral orchestration** — sub-tasks ask for data, never for a pre-chosen reading of the question.
+- **Evidence-first workers** — workers return verbatim quotes, sources and archived values, not conclusions.
+- **Terminal adjudication** — candidates are compared once, from the question-writer's point of view.
+- **Traceable verdict** — the final answer is transcribed from the evidence, never re-solved.
 
 ## 📌 Projects
 
 | Project | What it does |
 | :-- | :-- |
-| [**MiroFlow_GAIA_Keendata**](https://github.com/qingguang0309/MiroFlow_GAIA_Keendata) | Research-agent pipeline for GAIA: multi-model routing, evidence discipline, reliability gate |
 | [**BO4Geopolymer**](https://github.com/qingguang0309/BO4Geopolymer) | Bayesian optimization + LLM literature reasoning for geopolymer CO₂ sorbents |
 | [**BO4DAC**](https://github.com/qingguang0309/BO4DAC) | Bayesian-optimization platform that suggests sorbent formulations for direct air capture |
 | [**academic-skills**](https://github.com/qingguang0309/academic-skills) | Claude skills for researchers: journal-grade figures, talk slides, manuscript polishing |
@@ -58,6 +61,7 @@ Also: a launch gate and run guard for reliable long runs, multi-model routing (C
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
   <img src="https://img.shields.io/badge/LLM%20Agents-0f172a?style=flat-square&logo=openai&logoColor=white" alt="LLM Agents" />
+  <img src="https://img.shields.io/badge/Lab%20Automation-0e7490?style=flat-square" alt="Lab Automation" />
   <img src="https://img.shields.io/badge/MCP-1d4ed8?style=flat-square&logo=anthropic&logoColor=white" alt="MCP" />
   <img src="https://img.shields.io/badge/LangGraph-1c3c3c?style=flat-square&logo=langchain&logoColor=white" alt="LangGraph" />
   <img src="https://img.shields.io/badge/Bayesian%20Optimization-6d28d9?style=flat-square" alt="Bayesian Optimization" />
