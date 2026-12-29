@@ -5,6 +5,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=2600&pause=900&color=1D4ED8&center=true&vCenter=true&width=560&lines=AI+for+Science+%C2%B7+Autonomous+Microscopy;LLM+Agents+for+Real+Lab+Instruments;Deep+Research+%C2%B7+Bayesian+Optimization" alt="AI for Science · Autonomous Microscopy · LLM Agents" />
 
 <p>
+  <a href="https://qingguang0309.github.io"><img src="https://img.shields.io/badge/Homepage-qingguang0309.github.io-1d4ed8?style=flat-square&logo=googlechrome&logoColor=white" alt="Homepage" /></a>
   <a href="mailto:yangcao25@stu.pku.edu.cn"><img src="https://img.shields.io/badge/Email-yangcao25%40stu.pku.edu.cn-94070a?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/yang-cao-381061386/"><img src="https://img.shields.io/badge/LinkedIn-Cao%20Yang-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <img src="https://komarev.com/ghpvc/?username=qingguang0309&style=flat-square&color=0f172a&label=Profile+views" alt="Profile views" />
@@ -20,21 +21,13 @@
 
 ## 🔬 Featured: an LLM agent that runs a scanning electron microscope
 
-You describe the sample in plain language. The agent then works a Hitachi field-emission SEM: it finds the sample, zooms in, sets brightness and contrast, focuses and takes the image. I build the instrument layer, focusing and search methods, agent skills and simulator on top of an existing agent framework and microscope driver library.
+You describe the sample in plain language, and the agent works the microscope. Today the system can:
 
-1. **Finds the sample by itself** — the agent returns to the stage center, tiles low-magnification views into one map with stage coordinates, lists candidates with reasons, then moves to its choice.
-2. **Focuses in a closed loop, twice as fast** — timing every command showed that fixed communication waits and slow probe images took most of the time; cutting both halved autofocus time in our ×1000 test, with the same final focus.
-3. **Leaves judgment to the model, routine to code** — fixed sequences such as focus-and-capture run as one device operation, so the model only chooses targets, checks images and handles exceptions.
-4. **Keeps safety in code, not in prompts** — stage moves are off by default and geofenced; high voltage, venting, tilt and sample exchange stay with a human.
-5. **Goes offline → simulator → real instrument** — the simulator reproduces quirks seen on the real SEM, and every operation is logged with its commands, timing and images.
-
-| Tested on the real SEM | Before | Now |
-| :-- | :-: | :-: |
-| Autofocus at ×1000, same start and end focus | 116.8 s | **55.5 s** |
-| Reading the microscope state | 3.6 s | **0.17 s** |
-| Finding a fiber about 21 mm away, then imaging it at ×1000 | not found | **14 min 13 s**, no human help in the search |
-
-<sub>Work in progress: the search result is one successful run and still needs repeat tests. An operator still handles alignment and astigmatism correction, which that run needed for a sharp ×1000 image.</sub>
+- **Find the sample** — map the stage at low magnification, then pick and move to the target
+- **Focus and adjust the image** — autofocus, brightness and contrast
+- **Take images** — zoom in step by step and capture at the requested magnification
+- **Stay safe** — limits on stage movement are built into the code, and risky steps are left to a human
+- **Practice offline** — a simulator stands in for the real microscope, and every operation is logged
 
 ## 🤖 LLM research agents
 
